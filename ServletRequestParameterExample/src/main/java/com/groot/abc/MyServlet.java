@@ -2,6 +2,7 @@ package com.groot.abc;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.sql.Driver;
 
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletContext;
@@ -30,6 +31,8 @@ public class MyServlet extends HttpServlet{
 		out.print("<br/>Driver Name : "+dbName);
 		ServletContext context=config.getServletContext();
 		String dbUrl= context.getInitParameter("dburl");
-		out.println("DB Url ="+dbUrl);
+		out.println("DB Url ="+dbUrl); 
+		Class.forName(driverClass);
+		Driver
 	}
 }
